@@ -3,10 +3,10 @@ export const EXPERIENCE_DATA = [
     id: 1,
     role: 'Automation Engineer',
     company: 'RealityMine',
-    date: '2025 — Present',
+    date: 'Jun 2026 — Present',
     bullets: [
-      'Design, implement, and maintain automated test suites for mobile applications, SDKs, and backend services, ensuring robust functional, regression, and integration coverage.',
-      'Manage and evolve physical and virtual device farm infrastructure, streamlining device provisioning, network configuration, and execution stability across platforms.',
+      'Design, implement, and maintain automated test suites for mobile applications, SDKs, and backend services using Appium, Python, and JavaScript, ensuring robust functional, regression, and integration coverage.',
+      'Manage and evolve physical and virtual device farm infrastructure, streamlining device provisioning, network configuration, and execution stability across iOS and Android platforms.',
       'Build and maintain test automation frameworks and internal tooling, integrating them into CI/CD pipelines to deliver fast, reliable feedback to engineering teams.',
       'Monitor test observability, investigate flaky test patterns, and collaborate closely with Engineering, Data, and QA teams to embed automation early in the development lifecycle.',
     ],
@@ -15,7 +15,7 @@ export const EXPERIENCE_DATA = [
     id: 2,
     role: 'Automation Engineer',
     company: 'DSG Finance',
-    date: 'Aug 2025 — Feb 2026 (6 mos)',
+    date: 'Jan 2026 — Jun 2026',
     bullets: [
       'Engineered automated business process workflows utilizing Microsoft Power Automate, eliminating manual administrative bottlenecks across departments.',
       'Developed automated web workflows and data extraction pipelines using Puppeteer and Node.js, replacing repetitive data entry and cross-platform reconciliations.',
@@ -25,6 +25,17 @@ export const EXPERIENCE_DATA = [
   },
   {
     id: 3,
+    role: 'IT Support Technician',
+    company: 'DSG Finance',
+    date: 'Aug 2025 — Jan 2026',
+    bullets: [
+      'Resolved 30+ technical tickets daily across Microsoft 365, Teams, and Windows environments, maintaining a 95% SLA compliance rate.',
+      'Administered 500+ user accounts in Microsoft 365 Admin Center and Entra ID, managing licenses, groups, and security roles.',
+      'Monitored and escalated Azure issues, documenting resolution runbooks that improved first-time fix rates by 15%.',
+    ],
+  },
+  {
+    id: 4,
     role: 'Founder & Web Developer',
     company: 'Interspace Web Development',
     date: 'Mar 2019 — Feb 2023',

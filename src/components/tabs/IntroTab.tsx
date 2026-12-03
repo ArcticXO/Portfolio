@@ -40,7 +40,7 @@ export default function IntroTab() {
             <div className={styles.ctaGroup}>
               <CtaButton href={`mailto:${INTRO_DATA.email}`}>
                 <FiMail aria-hidden="true" />
-                <span>Let's Talk</span>
+                <span>Email Me</span>
               </CtaButton>
               <CtaButton
                 href={INTRO_DATA.cvUrl}

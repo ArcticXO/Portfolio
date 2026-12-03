@@ -9,7 +9,7 @@ describe('IntroTab Component', () => {
     expect(
       screen.getByText(/An Automation & Software Engineer specializing in test automation/i)
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /let's talk/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /email me/i })).toHaveAttribute(
       'href',
       'mailto:AlAbdullah.ali@hotmail.com'
     );

@@ -24,6 +24,8 @@ export const INTRO_DATA = {
 };
 
 export const CORE_SKILLS = [
+  'Appium',
+  'Device Farm Management',
   'Python',
   'Swift / SwiftUI',
   'Power Automate',

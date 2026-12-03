@@ -32,13 +32,7 @@ export default function Header({ activeTab, setActiveTab, isDark, setIsDark }: H
     <header className={styles.header}>
       <div className={styles.topBar}>
         <div className={styles.identity}>
-          <div className={styles.titleRow}>
-            <h1 className={styles.title}>Ali Al-Abdullah</h1>
-            <div className={styles.statusBadge} title="Available for opportunities">
-              <span className={styles.statusDot} aria-hidden="true" />
-              <span className={styles.statusText}>Available for opportunities</span>
-            </div>
-          </div>
+          <h1 className={styles.title}>Ali Al-Abdullah</h1>
           <p className={styles.roleSub}>Automation & Software Engineer</p>
         </div>
 
