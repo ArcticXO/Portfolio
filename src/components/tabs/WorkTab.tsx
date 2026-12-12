@@ -6,10 +6,13 @@ export default function WorkTab() {
   return (
     <div className={styles.container}>
       <div className={styles.grid}>
-        {WORK_DATA.map((work) => {
+        {WORK_DATA.map((work, index) => {
           const techList = work.tech.split('·').map((t) => t.trim());
           return (
-            <article key={work.id} className={styles.card}>
+            <article
+              key={work.id}
+              className={`${styles.card} ${index === 0 ? styles.cardFeatured : ''}`}
+            >
               <div className={styles.cardHeader}>
                 <div className={styles.titleArea}>
                   {work.category && <span className={styles.categoryBadge}>{work.category}</span>}

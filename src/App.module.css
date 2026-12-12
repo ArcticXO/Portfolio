@@ -1,31 +1,82 @@
+.viewport {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+}
+
+.ambientStage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.orbPrimary {
+  position: absolute;
+  top: -12rem;
+  left: -8rem;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--orb-primary) 0%, transparent 70%);
+  filter: blur(40px);
+}
+
+.orbSecondary {
+  position: absolute;
+  top: 18%;
+  right: -10rem;
+  width: 38rem;
+  height: 38rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--orb-secondary) 0%, transparent 70%);
+  filter: blur(50px);
+}
+
+.orbTertiary {
+  position: absolute;
+  bottom: -14rem;
+  left: 25%;
+  width: 36rem;
+  height: 36rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--orb-tertiary) 0%, transparent 70%);
+  filter: blur(55px);
+}
+
+.gridOverlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--border-subtle) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.55;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 30%, transparent 100%);
+}
+
 .container {
-  min-height: 100vh;
-  max-width: 52rem; /* 832px */
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  max-width: 68rem; /* Wide 12-col bento canvas on desktop */
   width: 100%;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
-  padding-top: 2.5rem;
-  padding-bottom: 5rem;
+  padding: 1.25rem 1rem 6.5rem; /* Extra bottom room for mobile floating glass dock */
   display: flex;
   flex-direction: column;
-  position: relative;
 }
 
 @media (min-width: 640px) {
   .container {
-    padding-left: 2rem;
-    padding-right: 2rem;
-    padding-top: 3.5rem;
-    padding-bottom: 6rem;
+    padding: 2rem 1.75rem 6.5rem;
   }
 }
 
 @media (min-width: 768px) {
   .container {
-    padding-top: 4.5rem;
-    padding-bottom: 7rem;
+    padding: 2.5rem 2.25rem 4rem;
   }
 }
 

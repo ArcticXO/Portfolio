@@ -33,4 +33,4 @@ npm run build
 - **Medium**: [medium.com/@alabdullah.ali](https://medium.com/@alabdullah.ali)
 - **GitHub**: [github.com/arcticxo](https://github.com/arcticxo)
 - **LinkedIn**: [linkedin.com/in/ali-al-abdullah-1b4352212](https://linkedin.com/in/ali-al-abdullah-1b4352212)
-- **Email**: [AlAbdullah.ali@hotmail.com](mailto:AlAbdullah.ali@hotmail.com)
+- **Email**: [Ali@AliAB.me](mailto:Ali@AliAB.me)

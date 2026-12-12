@@ -13,12 +13,10 @@ import styles from './App.module.css';
 
 function getTabFromLocation(): Tab {
   if (typeof window === 'undefined') return 'Intro';
-  // Check pathname first (e.g., /work, /experience)
   const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
   const matchedPath = TABS.find((t) => t.toLowerCase() === path);
   if (matchedPath) return matchedPath;
 
-  // Backward compatibility: check hash in case of legacy bookmarked links like #work
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
   const matchedHash = TABS.find((t) => t.toLowerCase() === hash);
   if (matchedHash) return matchedHash;
@@ -43,7 +41,6 @@ export default function App() {
   });
 
   useEffect(() => {
-    // If user arrived with a legacy hash (e.g. /#work), normalize to clean path (/work)
     if (window.location.hash) {
       const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
       const matched = TABS.find((t) => t.toLowerCase() === hash);
@@ -72,6 +69,9 @@ export default function App() {
     if (currentPath !== targetPath || window.location.hash) {
       window.history.pushState(null, '', targetPath);
     }
+    if (typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }, []);
 
   useLayoutEffect(() => {
@@ -96,37 +96,47 @@ export default function App() {
   }, []);
 
   return (
-    <div className={styles.container}>
-      <Header
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        isDark={isDark}
-        setIsDark={setIsDark}
-      />
+    <div className={styles.viewport}>
+      {/* Ambient refraction backdrop so clear Liquid Glass cards show subtle depth */}
+      <div className={styles.ambientStage} aria-hidden="true">
+        <div className={styles.orbPrimary} />
+        <div className={styles.orbSecondary} />
+        <div className={styles.orbTertiary} />
+        <div className={styles.gridOverlay} />
+      </div>
 
-      <main className={styles.mainContent}>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={activeTab}
-            id={`panel-${activeTab.toLowerCase()}`}
-            role="tabpanel"
-            aria-labelledby={`tab-${activeTab.toLowerCase()}`}
-            tabIndex={0}
-            initial={{ opacity: 0, y: 10, filter: 'blur(4px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-          >
-            {activeTab === 'Intro' && <IntroTab />}
-            {activeTab === 'Experience' && <ExperienceTab />}
-            {activeTab === 'Work' && <WorkTab />}
-            {activeTab === 'Writing' && <WritingTab />}
-            {activeTab === 'Education' && <EducationTab />}
-          </motion.div>
-        </AnimatePresence>
-      </main>
+      <div className={styles.container}>
+        <Header
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          isDark={isDark}
+          setIsDark={setIsDark}
+        />
 
-      <Footer />
+        <main className={styles.mainContent}>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeTab}
+              id={`panel-${activeTab.toLowerCase()}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${activeTab.toLowerCase()}`}
+              tabIndex={0}
+              initial={{ opacity: 0, y: 12, scale: 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.99 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {activeTab === 'Intro' && <IntroTab onNavigateTab={setActiveTab} />}
+              {activeTab === 'Experience' && <ExperienceTab />}
+              {activeTab === 'Work' && <WorkTab />}
+              {activeTab === 'Writing' && <WritingTab />}
+              {activeTab === 'Education' && <EducationTab />}
+            </motion.div>
+          </AnimatePresence>
+        </main>
+
+        <Footer />
+      </div>
     </div>
   );
 }

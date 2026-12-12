@@ -1,9 +1,9 @@
-import { render, screen } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
 import IntroTab from './IntroTab';
 
 describe('IntroTab Component', () => {
-  it('renders bio paragraphs and CTA button', () => {
+  it('renders minimalistic bio and CTA buttons', () => {
     render(<IntroTab />);
 
     expect(
@@ -11,7 +11,7 @@ describe('IntroTab Component', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /email me/i })).toHaveAttribute(
       'href',
-      'mailto:AlAbdullah.ali@hotmail.com'
+      'mailto:Ali@AliAB.me'
     );
     expect(screen.getByRole('link', { name: /view cv/i })).toHaveAttribute(
       'href',
@@ -32,9 +32,23 @@ describe('IntroTab Component', () => {
     );
 
     const emailLink = screen.getByRole('link', { name: /^email$/i });
-    expect(emailLink).toHaveAttribute('href', 'mailto:AlAbdullah.ali@hotmail.com');
+    expect(emailLink).toHaveAttribute('href', 'mailto:Ali@AliAB.me');
 
     const mediumLink = screen.getByRole('link', { name: /medium/i });
     expect(mediumLink).toHaveAttribute('href', 'https://medium.com/@alabdullah.ali');
+  });
+
+  it('navigates to Experience, Work, and Education from bento tiles', () => {
+    const onNavigateTab = vi.fn();
+    render(<IntroTab onNavigateTab={onNavigateTab} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /explore experience/i }));
+    expect(onNavigateTab).toHaveBeenCalledWith('Experience');
+
+    fireEvent.click(screen.getByRole('button', { name: /core focus/i }));
+    expect(onNavigateTab).toHaveBeenCalledWith('Work');
+
+    fireEvent.click(screen.getByRole('button', { name: /education/i }));
+    expect(onNavigateTab).toHaveBeenCalledWith('Education');
   });
 });
